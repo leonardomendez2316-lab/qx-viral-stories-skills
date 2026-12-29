@@ -1,5 +1,5 @@
 ---
-name: whisper-spanish-transcription
+name: whisper-transcription
 description: Transcribe Spanish dialogue and create timestamped subtitle files with OpenAI Whisper.
 ---
 # Whisper Spanish Transcription
