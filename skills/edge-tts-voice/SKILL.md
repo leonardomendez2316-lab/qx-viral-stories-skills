@@ -1,5 +1,5 @@
 ---
-name: edge-tts-spanish-voice
+name: edge-tts-voice
 description: Generate Spanish narration and character dialogue audio with the edge-tts Python package.
 ---
 # Edge TTS Spanish Voice
