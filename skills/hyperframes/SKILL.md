@@ -1,5 +1,5 @@
 ---
-name: hyperframes-rendering
+name: hyperframes
 description: Build, validate, preview and render vertical short-form videos with HyperFrames. Use for assembling scenes, audio, captions and final MP4 exports.
 ---
 # HyperFrames Rendering
