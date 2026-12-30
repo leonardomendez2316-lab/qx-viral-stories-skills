@@ -10,6 +10,8 @@ A small, tool-agnostic skill library for planning and producing Spanish-language
 | HyperFrames Rendering | [skills/hyperframes/SKILL.md](skills/hyperframes/SKILL.md) | Assembles scenes, dialogue, music and subtitles, then validates and renders MP4. |
 | Whisper Transcription | [skills/whisper-transcription/SKILL.md](skills/whisper-transcription/SKILL.md) | Creates Spanish transcripts and timestamped subtitles from supplied audio/video. |
 | Edge TTS Voice | [skills/edge-tts-voice/SKILL.md](skills/edge-tts-voice/SKILL.md) | Generates Spanish narration and character dialogue with edge-tts. |
+| Geying Character | [skills/geying-character/SKILL.md](skills/geying-character/SKILL.md) | Locks character identity and checks visual drift across shots. |
+| Video by Reference | [skills/video-by-reference/SKILL.md](skills/video-by-reference/SKILL.md) | Analyzes references, plans visual style and motion, and reviews renders. |
 
 ## Default episode target
 
@@ -48,3 +50,7 @@ A small, tool-agnostic skill library for planning and producing Spanish-language
 - skills/hyperframes/SKILL.md
 - skills/qx-viral-stories-producer/SKILL.md
 - skills/whisper-transcription/SKILL.md
+- skills/geying-character/SKILL.md
+- skills/video-by-reference/SKILL.md
+- skills/video-by-reference/SUPPORTING-RESOURCES.md (bundled guides and helper scripts)
+- GEMINI-NEW-EPISODE-SETUP.md
