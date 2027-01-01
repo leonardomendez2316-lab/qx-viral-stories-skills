@@ -1,17 +1,22 @@
 # QX Viral Stories — Production Skills
 
-A small, tool-agnostic skill library for planning and producing Spanish-language, Roblox-inspired cinematic short stories.
+A tool-agnostic skill library for planning and producing Spanish-language, Roblox-inspired cinematic short stories.
 
-## What is included
+## Skills
 
-| Skill | File | Purpose |
-|---|---|---|
-| QX Viral Stories Producer | [skills/qx-viral-stories-producer/SKILL.md](skills/qx-viral-stories-producer/SKILL.md) | Plans the episode, story, continuity, shot list and end-to-end workflow. |
-| HyperFrames Rendering | [skills/hyperframes/SKILL.md](skills/hyperframes/SKILL.md) | Assembles scenes, dialogue, music and subtitles, then validates and renders MP4. |
-| Whisper Transcription | [skills/whisper-transcription/SKILL.md](skills/whisper-transcription/SKILL.md) | Creates Spanish transcripts and timestamped subtitles from supplied audio/video. |
-| Edge TTS Voice | [skills/edge-tts-voice/SKILL.md](skills/edge-tts-voice/SKILL.md) | Generates Spanish narration and character dialogue with edge-tts. |
-| Geying Character | [skills/geying-character/SKILL.md](skills/geying-character/SKILL.md) | Locks character identity and checks visual drift across shots. |
-| Video by Reference | [skills/video-by-reference/SKILL.md](skills/video-by-reference/SKILL.md) | Analyzes references, plans visual style and motion, and reviews renders. |
+| Skill | Purpose |
+|---|---|
+| [QX Viral Stories Producer](skills/qx-viral-stories-producer/SKILL.md) | Episode planning, story continuity, shot lists and workflow coordination. |
+| [HyperFrames](skills/hyperframes/SKILL.md) | Scene composition, dialogue, music, subtitles and MP4 rendering workflow. |
+| [Whisper Transcription](skills/whisper-transcription/SKILL.md) | Spanish transcription and timestamped subtitles. |
+| [Edge TTS Voice](skills/edge-tts-voice/SKILL.md) | Spanish narration and character dialogue generation. |
+| [Geying Character](skills/geying-character/SKILL.md) | Character identity consistency across shots. |
+| [Video by Reference](skills/video-by-reference/SKILL.md) | Reference analysis, visual planning and render review. |
+| [Earshot](skills/earshot/SKILL.md) | Sound-effect creation and audio analysis instructions. |
+| [Real SFX](skills/real-sfx/SKILL.md) | Frame-accurate sound design using recorded audio libraries. |
+| [Openverse](skills/openverse/SKILL.md) | Discovery and license-checking workflow for openly licensed audio. |
+
+Audio skill installation notes: [AUDIO-SKILLS-SETUP.md](AUDIO-SKILLS-SETUP.md).
 
 ## Default episode target
 
@@ -23,34 +28,16 @@ A small, tool-agnostic skill library for planning and producing Spanish-language
 
 ## Important tool boundaries
 
-- The Producer skill coordinates the workflow; it does not itself generate video.
-- HyperFrames is an editing/composition/rendering stage. It is not a 3D character or animation generator.
-- Whisper transcribes supplied audio/video; it does not create dialogue.
-- Edge TTS creates speech audio; it does not create video.
-- Node.js 22+, FFmpeg, Python, internet access, model downloads and external services must be checked in the actual environment. Never assume they are installed or available.
-- Prefer free workflows. Do not activate billing or paid services without explicit approval.
-- Never claim that an asset, installation, transcription or MP4 exists until its output has been verified.
+A skill supplies instructions; it does not install external dependencies or guarantee tool access. Earshot requires its local package or MCP server. Real SFX requires its complete upstream skill folder, scripts, Python, FFmpeg and a configured sound library. Openverse is a search/discovery service, not a sound generator. Verify exact asset licenses and attribution requirements before publication.
 
-## How to use this repository with an AI assistant
+Check the actual environment before production. Never claim that software is installed, audio was auditioned, an asset was downloaded, or an MP4 was rendered unless verified. Prefer free workflows and do not activate billing or paid services without explicit approval.
 
-1. Read this README first.
-2. Read all four SKILL.md files linked above.
-3. Treat each file as workflow instructions, not as proof that the listed tools are installed.
-4. Before production, report which tools are actually available in the current environment.
-5. If the assistant cannot import GitHub repositories, provide the relevant SKILL.md contents directly in the chat or attach a repository archive through a supported file-upload feature.
+## Using this repository with Claude
 
-## Suggested first prompt
-
-"Read this repository's README and all four SKILL.md files. Summarize the role and limitations of each skill. Then inspect the tools available in your current environment and propose a free, realistic production workflow for a 9:16 Spanish-language episode of about 1:50. Do not claim that software is installed or that a video has rendered unless you verify it. Identify blockers before starting."
+Import the skill folders through Claude's skill upload flow. If Claude requires a ZIP, package each skill folder separately with its SKILL.md and any supporting files. The GitHub repository itself is a source library, not an automatic installation.
 
 ## Repository layout
 
-- README.md
-- skills/edge-tts-voice/SKILL.md
-- skills/hyperframes/SKILL.md
-- skills/qx-viral-stories-producer/SKILL.md
-- skills/whisper-transcription/SKILL.md
-- skills/geying-character/SKILL.md
-- skills/video-by-reference/SKILL.md
-- skills/video-by-reference/SUPPORTING-RESOURCES.md (bundled guides and helper scripts)
-- GEMINI-NEW-EPISODE-SETUP.md
+- skills/ — individual skill folders
+- AUDIO-SKILLS-SETUP.md — audio skill setup and limitations
+- GEMINI-NEW-EPISODE-SETUP.md — episode setup notes for Gemini
