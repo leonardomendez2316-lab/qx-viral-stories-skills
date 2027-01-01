@@ -1,0 +1,64 @@
+name: Build complete audio skills
+on:
+  push:
+    paths:
+      - ".github/workflows/build-audio-skills.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download upstream sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work out
+          curl -L --fail --retry 3 https://github.com/Leonxlnx/earshot/archive/refs/heads/main.zip -o /tmp/earshot.zip
+          curl -L --fail --retry 3 https://github.com/Clipwing/skills/archive/refs/heads/main.zip -o /tmp/clipwing.zip
+          curl -L --fail --retry 3 https://github.com/Mxx0b10/claude-add-sound-skill/archive/refs/heads/main.zip -o /tmp/openverse.zip
+          unzip -q /tmp/earshot.zip -d work/earshot
+          unzip -q /tmp/clipwing.zip -d work/real-sfx
+          unzip -q /tmp/openverse.zip -d work/openverse
+      - name: Assemble skill folders
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$(find work/earshot -mindepth 1 -maxdepth 1 -type d | head -1)"
+          R="$(find work/real-sfx -mindepth 1 -maxdepth 1 -type d | head -1)"
+          O="$(find work/openverse -mindepth 1 -maxdepth 1 -type d | head -1)"
+          mkdir -p out/earshot out/real-sfx out/openverse
+          cp -a "$E"/. out/earshot/
+          cp -a "$R/skills/real-sfx"/. out/real-sfx/
+          cp -a "$O"/. out/openverse/
+          cat > out/earshot/SKILL.md <<'EOF'
+          ---
+          name: earshot
+          description: Create and integrate original sound effects and audio beds using the Earshot local Python engine. Use when a video or scene needs designed SFX, transitions, ambience, or music-like audio.
+          ---
+          # Earshot
+          This skill bundles the upstream Earshot source and Claude plugin metadata. Read README.md and docs/INTEGRATION.md first. Use the local Python package/CLI only in an environment where dependencies can be installed; do not claim audio was rendered unless an output file exists. For QX Viral Stories, design a timed cue sheet from the scene timeline, create/preview sounds, then mix and verify sync.
+          EOF
+          cat > out/real-sfx/INSTALL.md <<'EOF'
+          # Real SFX skill package
+          Source: https://github.com/Clipwing/skills (skills/real-sfx). See SKILL.md and README.md. This package includes the upstream scripts, references, tests and configuration. Run setup only in an environment with Python and the listed dependencies. Do not claim a render succeeded unless the output file exists and can be inspected.
+          EOF
+          cat > out/openverse/INSTALL.md <<'EOF'
+          # Open-license Add Sound skill package
+          Source: https://github.com/Mxx0b10/claude-add-sound-skill. See SKILL.md and README.md. Includes scripts and references for searching open-license audio, creating cue sheets, mixing and crediting. Check each asset's license and preserve required attribution.
+          EOF
+          (cd out && zip -qr ../earshot-claude-skill.zip earshot)
+          (cd out && zip -qr ../real-sfx-claude-skill.zip real-sfx)
+          (cd out && zip -qr ../openverse-claude-skill.zip openverse)
+          ls -lh *.zip
+      - name: Upload ZIPs
+        uses: actions/upload-artifact@v4
+        with:
+          name: complete-audio-skills
+          path: |
+            earshot-claude-skill.zip
+            real-sfx-claude-skill.zip
+            openverse-claude-skill.zip
+          retention-days: 7
